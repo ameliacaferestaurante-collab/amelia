@@ -61,13 +61,13 @@ header{text-align:center;position:relative;padding-top:34px}
 </style>
 <a class="btn principal bebas" href="https://dilana.ola.click/products" target="_blank" rel="noopener">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
-  <span>Ver menú y pedir a domicilio<small>Pide en línea y te lo llevamos</small></span>
+  <span>Ver el menú<small>Conos, bebidas y postres con precios</small></span></a><a class="btn principal bebas" style="margin-top:10px;background:var(--dorado)" href="https://wa.me/573169763810?text=Hola%20Amelia%2C%20quiero%20hacer%20un%20pedido%20a%20domicilio%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.4z"/></svg><span>Pedir a domicilio<small>Escríbenos por WhatsApp · 316 976 3810</small></span>
 </a>
 
 <style>
 h2{margin:34px 0 12px;font-size:28px;color:var(--crema);text-align:center;line-height:1}
 .sede{border:1px solid rgba(197,160,107,.55);border-radius:18px;padding:18px 18px 16px;margin-bottom:14px;background:linear-gradient(160deg,var(--azul2),var(--azul))}
-.sede h3{margin:0;font-size:30px;line-height:1;color:var(--dorado)}
+.sede h3{margin:0;font-size:30px;line-height:1;color:var(--dorado)}.sede .foto{display:block;width:calc(100% + 36px);max-width:none;margin:-18px -18px 16px;aspect-ratio:16/10;object-fit:cover;border-radius:17px 17px 0 0}.sede .resena{margin-top:10px;min-height:46px;font-size:18px;color:var(--crema);border:1px dashed rgba(197,160,107,.6)}
 .dir{margin:6px 0 10px;color:var(--crema);font-size:14px}
 .horas{list-style:none;margin:0 0 14px;padding:10px 0 0;border-top:1px solid rgba(241,228,210,.18);font-size:13.5px}
 .horas li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
@@ -87,7 +87,7 @@ h2{margin:34px 0 12px;font-size:28px;color:var(--crema);text-align:center;line-h
 footer{text-align:center;margin-top:30px;font-size:12px;color:rgba(241,228,210,.65)}
 </style>
 <div class="extra">
-  <a class="btn bebas" href="https://www.google.com/maps/search/?api=1&amp;query=Amelia+Caf%C3%A9+y+Restaurante+Cali" target="_blank" rel="noopener">
+  <a class="btn bebas" style="display:none" href="https://www.google.com/maps/search/?api=1&amp;query=Amelia+Caf%C3%A9+y+Restaurante+Cali" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
     Déjanos tu reseña en Google
   </a>
@@ -104,11 +104,11 @@ footer{text-align:center;margin-top:30px;font-size:12px;color:rgba(241,228,210,.
 // ====== DATOS: edita aquí direcciones, WhatsApp y horarios ======
 // Días: 0=domingo, 1=lunes ... 6=sábado. Horas en formato 24 h (17 = 5 pm, 22.5 = 10:30 pm).
 const SEDES = [
-  { nombre: "San Antonio", festivos: true, direccion: "Cra. 10 #2-06, San Antonio, Cali",
+  { nombre: "San Antonio", festivos: true, foto: "img/sede-san-antonio.jpg", resena: "https://g.page/r/CUSo-vvfk5X2EBM/review", direccion: "Cra. 10 #2-06, San Antonio, Cali",
     mapa: "Amelia Café y Restaurante, Cra. 10 #2-06, San Antonio, Cali",
     whatsapp: "573169763810",
     horario: {0:[12,22.5],1:[17,22],2:[17,22],3:[17,22],4:[17,22],5:[17,22.5],6:[17,22.5]} },
-  { nombre: "Capri", direccion: "Cra. 71A #10A-5, Capri, Cali",
+  { nombre: "Capri", foto: "img/sede-capri.jpg", resena: "https://g.page/r/CQWK62wxgh6VEBM/review", direccion: "Cra. 71A #10A-5, Capri, Cali",
     mapa: "Amelia Café y Restaurante, Cra. 71A #10A-5, Capri, Cali",
     whatsapp: "573169763810",
     horario: {0:[17,22.5],1:[17,22],2:[17,22],3:[17,22],4:[17,22],5:[17,22.5],6:[17,22.5]} }
@@ -122,19 +122,19 @@ const ahora=new Date(Date.now()-5*3600e3), hoy=ahora.getUTCDay(), esFestivo=FEST
 // Agrupa días con el mismo horario: Lunes a jueves, Viernes y sábado, Domingo
 const grupos=s=>{const orden=[1,2,3,4,5,6,0],out=[];for(const d of orden){const k=s.horario[d].join("-"),u=out[out.length-1];if(u&&u.k===k)u.d.push(d);else out.push({k,d:[d],h:s.horario[d]})}return out};
 const nombreGrupo=d=>d.length===1?DIAS[d[0]]:d.length===2?DIAS[d[0]]+" y "+DIAS[d[1]].toLowerCase():DIAS[d[0]]+" a "+DIAS[d[d.length-1]].toLowerCase();
-const icoMapa='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const icoEstrella='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';const icoMapa='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const icoWa='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.4z"/></svg>';
 document.getElementById("sedes").innerHTML=SEDES.map(s=>{
   const msg=encodeURIComponent("Hola Amelia "+s.nombre+", quiero hacer una reserva para ___ personas el día ___ a las ___.");
   const filas=grupos(s).map(g=>`<li class="${g.d.includes(s.festivos&&esFestivo?0:hoy)?"hoy":""}"><span>${esc(nombreGrupo(g.d)+(s.festivos&&g.d.includes(0)?" y festivos":""))}</span><span>${fmt(g.h[0])} – ${fmt(g.h[1])}</span></li>`).join("");
-  return `<section class="sede">
+  return `<section class="sede"><img class="foto" src="${esc(s.foto)}" alt="Fachada de Amelia ${esc(s.nombre)}" loading="lazy">
     <h3 class="bebas">${esc(s.nombre)}</h3>
     <p class="dir">${esc(s.direccion)}</p>
     <ul class="horas">${filas}</ul>
     <div class="acciones">
       <a class="btn bebas" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapa)}" target="_blank" rel="noopener">${icoMapa}Cómo llegar</a>
       <a class="btn bebas wa" href="https://wa.me/${esc(s.whatsapp)}?text=${msg}" target="_blank" rel="noopener">${icoWa}Reservar</a>
-    </div></section>`}).join("");
+    </div><a class="btn bebas resena" href="${esc(s.resena)}" target="_blank" rel="noopener">${icoEstrella}Califícanos en Google</a></section>`}).join("");
 // Indicador "abierto ahora"
 const abiertas=SEDES.filter(s=>{const h=s.horario[s.festivos&&esFestivo?0:hoy];return hora>=h[0]&&hora<h[1]}).map(s=>s.nombre);
 const est=document.getElementById("estado");
