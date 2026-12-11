@@ -17,7 +17,7 @@
 .fr{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:900;text-transform:none;letter-spacing:-.01em}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
-body{margin:0;background:var(--azul);color:var(--marfil);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;transition:background .25s}
+body{margin:0;background:var(--azul);color:var(--marfil);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
 body.waf{background:var(--w-fondo) linear-gradient(180deg,var(--w-claro),var(--w-fondo) 520px) no-repeat;color:var(--w-cafe)}
 a{color:inherit}
 .bebas{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.02em;font-weight:400;text-transform:uppercase}
@@ -199,7 +199,7 @@ let marca = /waff/i.test(q.get("marca") || "") ? "La Wafflería" : "Amelia";
 let datos = null;
 
 document.querySelectorAll(".sedes button").forEach(b => b.onclick = () => { sede = b.dataset.sede; guardar("ameliaSede", sede); if (sede === "San Antonio") marca = "Amelia"; pintar(); window.scrollTo({ top: 0 }); });
-$marcas.querySelectorAll("button").forEach(b => b.onclick = () => { marca = b.dataset.marca; pintar(); });
+$marcas.querySelectorAll("button").forEach(b => b.onclick = () => { if (marca === b.dataset.marca) return; marca = b.dataset.marca; pintar(); const y = $marcas.getBoundingClientRect().top + window.scrollY - 12; if (window.scrollY > y) window.scrollTo({ top: y }); });
 
 const esPaso = c => /^paso\s*\d/i.test(c);
 
@@ -262,7 +262,7 @@ function observar() {
       $cats.querySelectorAll("a").forEach(a => {
         const on = a.getAttribute("href") === "#" + e.target.id;
         a.classList.toggle("on", on);
-        if (on) a.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+        if (on) $cats.scrollTo({ left: $cats.scrollLeft + a.getBoundingClientRect().left - $cats.getBoundingClientRect().left - ($cats.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
       });
     });
   }, { rootMargin: "-130px 0px -65% 0px" });
@@ -273,7 +273,8 @@ pintar();
 // Muestra primero lo último guardado y luego actualiza
 try { const c = leer("ameliaMenu2"); if (c) { datos = JSON.parse(c); pintar(); } } catch (e) {}
 fetch(API_URL).then(r => r.json()).then(d => {
-  datos = d; pintar(); guardar("ameliaMenu2", JSON.stringify(d));
+  const cambio = !datos || JSON.stringify(d.productos) !== JSON.stringify(datos.productos);
+  datos = d; if (cambio) pintar(); guardar("ameliaMenu2", JSON.stringify(d));
 }).catch(() => {
   if (!datos) $menu.innerHTML = '<p class="cargando">No pudimos cargar el menú. Revisa tu conexión e inténtalo de nuevo.</p>';
 });
