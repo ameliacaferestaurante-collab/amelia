@@ -67,7 +67,7 @@ header{text-align:center;position:relative;padding-top:34px}
 <style>
 h2{margin:34px 0 12px;font-size:28px;color:var(--crema);text-align:center;line-height:1}
 .sede{border:1px solid rgba(197,160,107,.55);border-radius:18px;padding:18px 18px 16px;margin-bottom:14px;background:linear-gradient(160deg,var(--azul2),var(--azul))}
-.sede h3{margin:0;font-size:30px;line-height:1;color:var(--dorado)}.sede .foto{display:block;width:calc(100% + 36px);max-width:none;margin:-18px -18px 16px;height:auto;border-radius:17px 17px 0 0}.sede .resena{margin-top:10px;min-height:46px;font-size:18px;color:var(--crema);border:1px dashed rgba(197,160,107,.6)}
+.sede h3{margin:0;font-size:30px;line-height:1;color:var(--dorado)}.sede .foto{display:block;width:calc(100% + 36px);max-width:none;margin:-18px -18px 16px;height:auto;border-radius:17px 17px 0 0}.sede video.foto{aspect-ratio:1/1;object-fit:cover;background:#172761}.sede .resena{margin-top:10px;min-height:46px;font-size:18px;color:var(--crema);border:1px dashed rgba(197,160,107,.6)}
 .dir{margin:6px 0 10px;color:var(--crema);font-size:14px}
 .horas{list-style:none;margin:0 0 14px;padding:10px 0 0;border-top:1px solid rgba(241,228,210,.18);font-size:13.5px}
 .horas li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
@@ -108,7 +108,7 @@ const SEDES = [
     mapa: "Amelia Café y Restaurante, Cra. 10 #2-06, San Antonio, Cali",
     whatsapp: "573169763810",
     horario: {0:[12,22.5],1:[17,22],2:[17,22],3:[17,22],4:[17,22],5:[17,22.5],6:[17,22.5]} },
-  { nombre: "Capri", foto: "img/sede-capri.jpg", resena: "https://g.page/r/CQWK62wxgh6VEBM/review", direccion: "Cra. 71A #10A-5, Capri, Cali",
+  { nombre: "Capri", foto: "img/sede-capri.jpg", video: "img/WhatsApp%20Video%202026-12-10%20at%208.14.22%20PM.mp4", resena: "https://g.page/r/CQWK62wxgh6VEBM/review", direccion: "Cra. 71A #10A-5, Capri, Cali",
     mapa: "Amelia Café y Restaurante, Cra. 71A #10A-5, Capri, Cali",
     whatsapp: "573169763810",
     horario: {0:[17,22.5],1:[17,22],2:[17,22],3:[17,22],4:[17,22],5:[17,22.5],6:[17,22.5]} }
@@ -127,7 +127,7 @@ const icoWa='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0
 document.getElementById("sedes").innerHTML=SEDES.map(s=>{
   const msg=encodeURIComponent("Hola Amelia "+s.nombre+", quiero hacer una reserva para ___ personas el día ___ a las ___.");
   const filas=grupos(s).map(g=>`<li class="${g.d.includes(s.festivos&&esFestivo?0:hoy)?"hoy":""}"><span>${esc(nombreGrupo(g.d)+(s.festivos&&g.d.includes(0)?" y festivos":""))}</span><span>${fmt(g.h[0])} – ${fmt(g.h[1])}</span></li>`).join("");
-  return `<section class="sede"><img class="foto" src="${esc(s.foto)}" alt="Fachada de Amelia ${esc(s.nombre)}" loading="lazy">
+  return `<section class="sede">${s.video?`<video class="foto" src="${esc(s.video)}" poster="${esc(s.foto)}" autoplay muted loop playsinline preload="auto" aria-label="Fachada de Amelia ${esc(s.nombre)}"></video>`:`<img class="foto" src="${esc(s.foto)}" alt="Fachada de Amelia ${esc(s.nombre)}" loading="lazy">`}
     <h3 class="bebas">${esc(s.nombre)}</h3>
     <p class="dir">${esc(s.direccion)}</p>
     <ul class="horas">${filas}</ul>
