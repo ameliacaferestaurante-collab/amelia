@@ -10,14 +10,15 @@
 <link rel="icon" href="img/logo-dorado.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Ms+Madi&family=Poppins:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Ms+Madi&family=Poppins:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,0..100;1,9..144,100..900,0..100&display=swap" rel="stylesheet">
 <style>
 :root{--azul:#172761;--azul2:#1f3275;--dorado:#C5A06B;--crema:#F1E4D2;--marfil:#F8F6F2;--terracota:#C47A5A;
-  --w-fondo:#F3ECC2;--w-beige:#EBDDB0;--w-cafe:#5A2A12;--w-cafe2:#7A3E1E;--w-amarillo:#F0C730}
+  --w-fondo:#E2CCB8;--w-claro:#EEE0D2;--w-cafe:#653524;--w-cafe2:#8A4E36;--w-crema:#F8EFE6}
+.fr{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:900;text-transform:none;letter-spacing:-.01em}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--azul);color:var(--marfil);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;transition:background .25s}
-body.waf{background:var(--w-fondo);color:var(--w-cafe)}
+body.waf{background:var(--w-fondo) linear-gradient(180deg,var(--w-claro),var(--w-fondo) 520px) no-repeat;color:var(--w-cafe)}
 a{color:inherit}
 .bebas{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.02em;font-weight:400;text-transform:uppercase}
 .script{font-family:"Ms Madi",cursive;color:var(--dorado);text-transform:none;font-weight:400}
@@ -32,6 +33,7 @@ header h1{margin:12px 0 0;font-size:36px;line-height:1;color:var(--crema)}
 header h1 .script{display:block;font-size:52px;margin-top:-2px}
 .volver{position:absolute;top:12px;left:0;font-size:13px;color:var(--crema);text-decoration:none;opacity:.85;padding:8px 0}
 .waf .volver{color:var(--w-cafe)}
+.waf .paso-t{font-family:Fraunces,Georgia,serif!important;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:900!important;text-transform:none;font-size:28px!important;color:var(--w-cafe)}
 .waf header h1{color:var(--w-cafe)}
 .waf header h1 .script{color:var(--w-cafe2)}
 
@@ -40,7 +42,7 @@ header h1 .script{display:block;font-size:52px;margin-top:-2px}
 .sedes button{font:500 14px Poppins,sans-serif;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid rgba(241,228,210,.45);background:transparent;color:var(--crema);cursor:pointer}
 .sedes button.on{background:var(--dorado);border-color:var(--dorado);color:var(--azul);font-weight:600}
 .waf .sedes button{border-color:rgba(90,42,18,.35);color:var(--w-cafe)}
-.waf .sedes button.on{background:var(--w-cafe);border-color:var(--w-cafe);color:var(--w-amarillo)}
+.waf .sedes button.on{background:var(--w-cafe);border-color:var(--w-cafe);color:var(--w-crema)}
 .sede-nota{font-size:12.5px;opacity:.8;margin:2px 0 0}
 
 /* Pestañas de marca (Capri) */
@@ -48,74 +50,72 @@ header h1 .script{display:block;font-size:52px;margin-top:-2px}
 .marcas[hidden]{display:none}
 .marcas button{min-height:54px;border-radius:14px;cursor:pointer;border:2px solid rgba(241,228,210,.35);background:transparent;color:var(--crema);padding:6px 10px;line-height:1}
 .marcas .m-amelia{font:400 26px "Bebas Neue",Impact,sans-serif;letter-spacing:.03em}
-.marcas .m-waf{font:400 26px Yellowtail,cursive}
+.marcas .m-waf{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:900;font-size:22px;letter-spacing:-.01em}
 .marcas button.on.m-amelia{background:var(--dorado);border-color:var(--dorado);color:var(--azul)}
-.marcas button.on.m-waf{background:var(--w-cafe);border-color:var(--w-cafe);color:var(--w-amarillo)}
+.marcas button.on.m-waf{background:var(--w-cafe);border-color:var(--w-cafe);color:var(--w-crema)}
 .waf .marcas button{border-color:rgba(90,42,18,.3);color:var(--w-cafe)}
 
 /* Marca La Wafflería */
 .waf-head{display:none;text-align:center}
 .waf .waf-head{display:block}
 .waf .amelia-head{display:none}
-.wordmark{display:inline-block;margin:4px auto 0;font:400 clamp(44px,14vw,64px)/1.1 Yellowtail,cursive;white-space:nowrap;color:var(--w-cafe);position:relative;padding:0 6px 12px}
-.wordmark::after{content:"";position:absolute;left:8%;right:2%;bottom:4px;height:9px;border-radius:99px;background:var(--w-amarillo);transform:rotate(-2deg);z-index:-1}
-.wordmark small{font:600 16px Fredoka,sans-serif;color:var(--w-cafe2)}
-.waf-head p{margin:2px 0 0;font:600 14px Fredoka,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--w-cafe2)}
+.waf-logo{display:block;width:min(72%,320px);margin:6px auto 0;mix-blend-mode:multiply}
+.waf-head p{margin:4px 0 0;font-size:26px;color:var(--w-cafe2)}
 
 /* Categorías */
 nav{position:sticky;top:0;z-index:10;background:var(--azul);border-bottom:1px solid rgba(197,160,107,.35)}
-.waf nav{background:var(--w-fondo);border-color:rgba(90,42,18,.25)}
+.waf nav{background:var(--w-fondo);border-color:rgba(101,53,36,.2)}
 nav .scroll{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;max-width:720px;margin:0 auto;scrollbar-width:none}
 nav .scroll::-webkit-scrollbar{display:none}
 nav a{flex:none;text-decoration:none;font-size:13px;font-weight:500;color:var(--crema);border:1px solid rgba(241,228,210,.35);border-radius:99px;padding:7px 14px;white-space:nowrap}
 nav a.on{background:var(--dorado);border-color:var(--dorado);color:var(--azul)}
-.waf nav a{color:var(--w-cafe);border-color:rgba(90,42,18,.3);font-family:Fredoka,sans-serif;font-weight:600}
-.waf nav a.on{background:var(--w-cafe);border-color:var(--w-cafe);color:var(--w-amarillo)}
+.waf nav a{color:var(--w-cafe);border-color:rgba(101,53,36,.3);font-weight:600}
+.waf nav a.on{background:var(--w-cafe);border-color:var(--w-cafe);color:var(--w-crema)}
 
 /* Secciones */
 section{padding:22px 0 6px}
 section h2{margin:0 0 14px;font-size:34px;line-height:1;color:var(--dorado);display:flex;align-items:center;gap:12px}
 section h2::after{content:"";flex:1;height:1px;background:rgba(197,160,107,.5)}
-.waf section h2{font:700 28px/1.1 Fredoka,sans-serif;text-transform:none;letter-spacing:0;color:var(--w-cafe)}
-.waf section h2::after{background:rgba(90,42,18,.3)}
+.waf section h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:900;font-size:38px;text-transform:none;letter-spacing:-.015em;color:var(--w-cafe)}
+.waf section h2::after{background:rgba(101,53,36,.25)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--azul2);border:1px solid rgba(197,160,107,.35);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.waf .card{background:#fffaf0;border-color:rgba(90,42,18,.18)}
+.waf .card{background:rgba(255,255,255,.35);border-color:transparent}
 .card .foto{position:relative;aspect-ratio:4/3;background:#0f1b47}
-.waf .card .foto{background:var(--w-beige)}
+.waf .card .foto{background:var(--w-claro)}
 .card .foto img{width:100%;height:100%;object-fit:cover;display:block}
 .tag{display:inline-block;background:var(--terracota);color:var(--marfil);font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px}
-.waf .tag{background:var(--w-amarillo);color:var(--w-cafe)}
+.waf .tag{background:var(--w-cafe2);color:var(--w-crema)}
 .card .foto .tag{position:absolute;top:10px;left:10px}
 .card .txt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card h3{margin:0;font-size:26px;line-height:1.05;color:var(--crema)}
-.waf .card h3{font:700 21px/1.15 Fredoka,sans-serif;text-transform:none;letter-spacing:0;color:var(--w-cafe)}
+.waf .card h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:900;font-size:24px;line-height:1.1;text-transform:none;letter-spacing:-.01em;color:var(--w-cafe)}
 .card p{margin:0;font-size:13.5px;color:rgba(248,246,242,.85);flex:1}
-.waf .card p{color:#6b4a35}
+.waf .card p{color:#6e4634}
 .precio{font-weight:600;color:var(--dorado);white-space:nowrap;font-size:17px}
-.waf .precio{color:var(--w-cafe2);font-family:Fredoka,sans-serif;font-weight:700}
+.waf .precio{background:var(--w-cafe);color:var(--w-crema);font-size:14px;font-weight:700;border-radius:99px;padding:3px 12px;align-self:flex-start;line-height:1.4}
 .lista{list-style:none;margin:0;padding:0}
 .lista li{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px dashed rgba(241,228,210,.2)}
-.waf .lista li{border-color:rgba(90,42,18,.2)}
+.waf .lista li{border-color:rgba(101,53,36,.2);align-items:center}
 .lista .n{flex:1}
 .lista b{font-weight:500;color:var(--crema)}
 .waf .lista b{color:var(--w-cafe);font-weight:600}
 .lista small{display:block;color:rgba(248,246,242,.75);font-size:12.5px}
-.waf .lista small{color:#6b4a35}
+.waf .lista small{color:#6e4634}
 .lista .tag{font-size:11px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 
 /* Arma tu waffle */
 .pasos{display:grid;gap:10px;margin-top:14px}
 .paso{border-radius:16px;padding:12px 14px;background:rgba(241,228,210,.08);border:1px solid rgba(197,160,107,.3)}
-.waf .paso{background:#fffaf0;border-color:rgba(90,42,18,.18)}
+.waf .paso{background:var(--w-cafe);border-color:var(--w-cafe);color:var(--w-crema)}
 .paso h4{margin:0 0 8px;font:600 14px Poppins,sans-serif;color:var(--dorado)}
-.waf .paso h4{font-family:Fredoka,sans-serif;font-size:16px;color:var(--w-cafe)}
+.waf .paso h4{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:800;font-size:19px;color:var(--w-crema)}
 .paso h4 span{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--dorado);color:var(--azul);font-size:13px;margin-right:6px}
-.waf .paso h4 span{background:var(--w-amarillo);color:var(--w-cafe)}
+.waf .paso h4 span{background:var(--w-crema);color:var(--w-cafe);font-family:Poppins,sans-serif;font-weight:700}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
 .opts span{font-size:13px;padding:5px 11px;border-radius:99px;background:rgba(241,228,210,.12);color:var(--crema)}
-.waf .opts span{background:var(--w-beige);color:var(--w-cafe);font-weight:500}
+.waf .opts span{background:rgba(248,239,230,.14);color:var(--w-crema);font-weight:500}
 .opts small{display:block;width:100%;font-size:12.5px;opacity:.8;margin-top:2px}
 
 /* Estado */
@@ -125,9 +125,9 @@ section h2::after{content:"";flex:1;height:1px;background:rgba(197,160,107,.5)}
 
 /* Barra inferior */
 .pedir{position:sticky;bottom:0;z-index:10;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--azul) 35%)}
-.waf .pedir{background:linear-gradient(rgba(243,236,194,0),var(--w-fondo) 35%)}
+.waf .pedir{background:linear-gradient(rgba(226,204,184,0),var(--w-fondo) 35%)}
 .pedir a{display:flex;align-items:center;justify-content:center;gap:10px;max-width:684px;margin:0 auto;min-height:54px;border-radius:14px;background:var(--dorado);color:var(--azul);text-decoration:none;font-size:22px}
-.waf .pedir a{background:var(--w-cafe);color:var(--w-amarillo)}
+.waf .pedir a{background:var(--w-cafe);color:var(--w-crema)}
 .pedir svg{width:22px;height:22px}
 footer{text-align:center;font-size:12px;opacity:.7;padding:18px 0 8px}
 </style>
@@ -142,8 +142,8 @@ footer{text-align:center;font-size:12px;opacity:.7;padding:18px 0 8px}
       <h1 class="bebas">Nuestro <span class="script">Menú</span></h1>
     </div>
     <div class="waf-head">
-      <div class="wordmark" role="img" aria-label="La Wafflería">La Wafflería<small>.co</small></div>
-      <p>Waffles · Helados · Paninis</p>
+      <img class="waf-logo" src="https://drive.google.com/thumbnail?id=1O2NKl54fFV0BBl80ahwmIEe-eHQTA5DJ&sz=w800" alt="La Wafflería">
+      <p class="fr">Menú</p>
     </div>
     <div class="sedes" role="group" aria-label="Elige tu sede">
       <button type="button" data-sede="San Antonio">Amelia San Antonio</button>
@@ -236,7 +236,7 @@ function pintar() {
   const seccionPasos = visibles.find(c => grupos[c].some(p => /arma tu waffle/i.test(p.nombre))) || visibles.find(c => /waffle/i.test(c));
 
   $cats.innerHTML = visibles.map((c, i) => `<a href="#${slug(c)}" class="${i ? "" : "on"}">${esc(c)}</a>`).join("");
-  $menu.innerHTML = visibles.map(c => `<section id="${slug(c)}"><h2 class="bebas">${esc(c)}</h2>${seccionNormal(c, grupos[c])}${c === seccionPasos && pasos.length ? `<h3 class="bebas" style="margin:22px 0 0;font-size:24px">Arma tu waffle paso a paso</h3>` + bloquePasos(pasos) : ""}</section>`).join("");
+  $menu.innerHTML = visibles.map(c => `<section id="${slug(c)}"><h2 class="bebas">${esc(c)}</h2>${seccionNormal(c, grupos[c])}${c === seccionPasos && pasos.length ? `<h3 class="bebas paso-t" style="margin:22px 0 0;font-size:24px">Arma tu waffle paso a paso</h3>` + bloquePasos(pasos) : ""}</section>`).join("");
   observar();
 }
 
