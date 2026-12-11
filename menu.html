@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú · Amelia Café y Restaurante · La Wafflería</title>
+<meta name="description" content="Menú de Amelia Café y Restaurante en Cali (San Antonio y Capri): conos de costilla, panceta y falafel a fuego lento, bebidas, cervezas artesanales, postres y La Wafflería.">
+<meta property="og:title" content="Menú · Amelia Café y Restaurante">
+<meta property="og:image" content="img/cono.jpg">
+<link rel="icon" href="img/logo-dorado.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Ms+Madi&family=Poppins:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#172761;--azul2:#1f3275;--dorado:#C5A06B;--crema:#F1E4D2;--marfil:#F8F6F2;--terracota:#C47A5A;
+  --w-fondo:#F3ECC2;--w-beige:#EBDDB0;--w-cafe:#5A2A12;--w-cafe2:#7A3E1E;--w-amarillo:#F0C730}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--azul);color:var(--marfil);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;transition:background .25s}
+body.waf{background:var(--w-fondo);color:var(--w-cafe)}
+a{color:inherit}
+.bebas{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.02em;font-weight:400;text-transform:uppercase}
+.script{font-family:"Ms Madi",cursive;color:var(--dorado);text-transform:none;font-weight:400}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Encabezado */
+header{position:relative;text-align:center;padding:22px 0 8px;overflow:hidden}
+header .ginkgo{position:absolute;top:-8px;right:-50px;width:200px;opacity:.85;transform:rotate(8deg);pointer-events:none}
+header .logo{width:min(50%,210px);display:block;margin:0 auto}
+header h1{margin:12px 0 0;font-size:36px;line-height:1;color:var(--crema)}
+header h1 .script{display:block;font-size:52px;margin-top:-2px}
+.volver{position:absolute;top:12px;left:0;font-size:13px;color:var(--crema);text-decoration:none;opacity:.85;padding:8px 0}
+.waf .volver{color:var(--w-cafe)}
+.waf header h1{color:var(--w-cafe)}
+.waf header h1 .script{color:var(--w-cafe2)}
+
+/* Sede */
+.sedes{display:flex;justify-content:center;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.sedes button{font:500 14px Poppins,sans-serif;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid rgba(241,228,210,.45);background:transparent;color:var(--crema);cursor:pointer}
+.sedes button.on{background:var(--dorado);border-color:var(--dorado);color:var(--azul);font-weight:600}
+.waf .sedes button{border-color:rgba(90,42,18,.35);color:var(--w-cafe)}
+.waf .sedes button.on{background:var(--w-cafe);border-color:var(--w-cafe);color:var(--w-amarillo)}
+.sede-nota{font-size:12.5px;opacity:.8;margin:2px 0 0}
+
+/* Pestañas de marca (Capri) */
+.marcas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px auto 0;max-width:460px}
+.marcas[hidden]{display:none}
+.marcas button{min-height:54px;border-radius:14px;cursor:pointer;border:2px solid rgba(241,228,210,.35);background:transparent;color:var(--crema);padding:6px 10px;line-height:1}
+.marcas .m-amelia{font:400 26px "Bebas Neue",Impact,sans-serif;letter-spacing:.03em}
+.marcas .m-waf{font:400 26px Yellowtail,cursive}
+.marcas button.on.m-amelia{background:var(--dorado);border-color:var(--dorado);color:var(--azul)}
+.marcas button.on.m-waf{background:var(--w-cafe);border-color:var(--w-cafe);color:var(--w-amarillo)}
+.waf .marcas button{border-color:rgba(90,42,18,.3);color:var(--w-cafe)}
+
+/* Marca La Wafflería */
+.waf-head{display:none;text-align:center}
+.waf .waf-head{display:block}
+.waf .amelia-head{display:none}
+.wordmark{display:inline-block;margin:4px auto 0;font:400 clamp(44px,14vw,64px)/1.1 Yellowtail,cursive;white-space:nowrap;color:var(--w-cafe);position:relative;padding:0 6px 12px}
+.wordmark::after{content:"";position:absolute;left:8%;right:2%;bottom:4px;height:9px;border-radius:99px;background:var(--w-amarillo);transform:rotate(-2deg);z-index:-1}
+.wordmark small{font:600 16px Fredoka,sans-serif;color:var(--w-cafe2)}
+.waf-head p{margin:2px 0 0;font:600 14px Fredoka,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--w-cafe2)}
+
+/* Categorías */
+nav{position:sticky;top:0;z-index:10;background:var(--azul);border-bottom:1px solid rgba(197,160,107,.35)}
+.waf nav{background:var(--w-fondo);border-color:rgba(90,42,18,.25)}
+nav .scroll{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;max-width:720px;margin:0 auto;scrollbar-width:none}
+nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;font-size:13px;font-weight:500;color:var(--crema);border:1px solid rgba(241,228,210,.35);border-radius:99px;padding:7px 14px;white-space:nowrap}
+nav a.on{background:var(--dorado);border-color:var(--dorado);color:var(--azul)}
+.waf nav a{color:var(--w-cafe);border-color:rgba(90,42,18,.3);font-family:Fredoka,sans-serif;font-weight:600}
+.waf nav a.on{background:var(--w-cafe);border-color:var(--w-cafe);color:var(--w-amarillo)}
+
+/* Secciones */
+section{padding:22px 0 6px}
+section h2{margin:0 0 14px;font-size:34px;line-height:1;color:var(--dorado);display:flex;align-items:center;gap:12px}
+section h2::after{content:"";flex:1;height:1px;background:rgba(197,160,107,.5)}
+.waf section h2{font:700 28px/1.1 Fredoka,sans-serif;text-transform:none;letter-spacing:0;color:var(--w-cafe)}
+.waf section h2::after{background:rgba(90,42,18,.3)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--azul2);border:1px solid rgba(197,160,107,.35);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.waf .card{background:#fffaf0;border-color:rgba(90,42,18,.18)}
+.card .foto{position:relative;aspect-ratio:4/3;background:#0f1b47}
+.waf .card .foto{background:var(--w-beige)}
+.card .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{display:inline-block;background:var(--terracota);color:var(--marfil);font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px}
+.waf .tag{background:var(--w-amarillo);color:var(--w-cafe)}
+.card .foto .tag{position:absolute;top:10px;left:10px}
+.card .txt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{margin:0;font-size:26px;line-height:1.05;color:var(--crema)}
+.waf .card h3{font:700 21px/1.15 Fredoka,sans-serif;text-transform:none;letter-spacing:0;color:var(--w-cafe)}
+.card p{margin:0;font-size:13.5px;color:rgba(248,246,242,.85);flex:1}
+.waf .card p{color:#6b4a35}
+.precio{font-weight:600;color:var(--dorado);white-space:nowrap;font-size:17px}
+.waf .precio{color:var(--w-cafe2);font-family:Fredoka,sans-serif;font-weight:700}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px dashed rgba(241,228,210,.2)}
+.waf .lista li{border-color:rgba(90,42,18,.2)}
+.lista .n{flex:1}
+.lista b{font-weight:500;color:var(--crema)}
+.waf .lista b{color:var(--w-cafe);font-weight:600}
+.lista small{display:block;color:rgba(248,246,242,.75);font-size:12.5px}
+.waf .lista small{color:#6b4a35}
+.lista .tag{font-size:11px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+
+/* Arma tu waffle */
+.pasos{display:grid;gap:10px;margin-top:14px}
+.paso{border-radius:16px;padding:12px 14px;background:rgba(241,228,210,.08);border:1px solid rgba(197,160,107,.3)}
+.waf .paso{background:#fffaf0;border-color:rgba(90,42,18,.18)}
+.paso h4{margin:0 0 8px;font:600 14px Poppins,sans-serif;color:var(--dorado)}
+.waf .paso h4{font-family:Fredoka,sans-serif;font-size:16px;color:var(--w-cafe)}
+.paso h4 span{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--dorado);color:var(--azul);font-size:13px;margin-right:6px}
+.waf .paso h4 span{background:var(--w-amarillo);color:var(--w-cafe)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts span{font-size:13px;padding:5px 11px;border-radius:99px;background:rgba(241,228,210,.12);color:var(--crema)}
+.waf .opts span{background:var(--w-beige);color:var(--w-cafe);font-weight:500}
+.opts small{display:block;width:100%;font-size:12.5px;opacity:.8;margin-top:2px}
+
+/* Estado */
+.cargando{padding:40px 0;text-align:center}
+.esq{height:180px;border-radius:18px;background:linear-gradient(90deg,#1c2e6b,#243a80,#1c2e6b);background-size:200% 100%;animation:b 1.2s infinite}
+@keyframes b{to{background-position:-200% 0}}
+
+/* Barra inferior */
+.pedir{position:sticky;bottom:0;z-index:10;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--azul) 35%)}
+.waf .pedir{background:linear-gradient(rgba(243,236,194,0),var(--w-fondo) 35%)}
+.pedir a{display:flex;align-items:center;justify-content:center;gap:10px;max-width:684px;margin:0 auto;min-height:54px;border-radius:14px;background:var(--dorado);color:var(--azul);text-decoration:none;font-size:22px}
+.waf .pedir a{background:var(--w-cafe);color:var(--w-amarillo)}
+.pedir svg{width:22px;height:22px}
+footer{text-align:center;font-size:12px;opacity:.7;padding:18px 0 8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="position:relative">
+    <a class="volver" href="./">← Inicio</a>
+    <div class="amelia-head">
+      <img class="ginkgo" src="img/ginkgo.png" alt="">
+      <img class="logo" src="img/logo-dorado.png" alt="Amelia Café y Restaurante, desde 2016">
+      <h1 class="bebas">Nuestro <span class="script">Menú</span></h1>
+    </div>
+    <div class="waf-head">
+      <div class="wordmark" role="img" aria-label="La Wafflería">La Wafflería<small>.co</small></div>
+      <p>Waffles · Helados · Paninis</p>
+    </div>
+    <div class="sedes" role="group" aria-label="Elige tu sede">
+      <button type="button" data-sede="San Antonio">Amelia San Antonio</button>
+      <button type="button" data-sede="Capri">Amelia Capri</button>
+    </div>
+    <div class="marcas" id="marcas" hidden role="tablist" aria-label="Elige el menú">
+      <button type="button" class="m-amelia" data-marca="Amelia" role="tab">Amelia</button>
+      <button type="button" class="m-waf" data-marca="La Wafflería" role="tab">La Wafflería</button>
+    </div>
+  </div>
+</header>
+<nav><div class="scroll" id="cats"></div></nav>
+<main class="wrap" id="menu">
+  <div class="cargando"><div class="esq"></div><p>Cargando el menú…</p></div>
+</main>
+<footer class="wrap">Precios en pesos colombianos, impuestos incluidos.<br>Amelia Café y Restaurante · Cali, desde 2016</footer>
+<div class="pedir">
+  <a class="bebas" id="pedir" href="https://wa.me/573169763810?text=Hola%20Amelia%2C%20quiero%20hacer%20un%20pedido%20a%20domicilio%3A%20" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.4z"/></svg>
+    Pedir a domicilio
+  </a>
+</div>
+
+<script>
+{
+// ====== CONFIGURACIÓN ======
+// URL de la API del menú (Apps Script). El panel de administración es esta misma URL + ?admin=1
+const API_URL = "https://script.google.com/macros/s/AKfycby1bsN_FMzkRzjWs0X_HQrMGwwQENf1oLH1AzRdJ5QqIDPMSfmRV-d1ai5VssP47w8/exec";
+// ===========================
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cop = n => "$" + Number(n || 0).toLocaleString("es-CO");
+const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const $menu = document.getElementById("menu"), $cats = document.getElementById("cats"), $marcas = document.getElementById("marcas");
+const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+// Sede: ?sede=capri o ?sede=san-antonio en el enlace, o la última que eligió el cliente
+const q = new URLSearchParams(location.search);
+let sede = /capri/i.test(q.get("sede") || "") ? "Capri" : /antonio/i.test(q.get("sede") || "") ? "San Antonio" : (leer("ameliaSede") || "San Antonio");
+let marca = /waff/i.test(q.get("marca") || "") ? "La Wafflería" : "Amelia";
+let datos = null;
+
+document.querySelectorAll(".sedes button").forEach(b => b.onclick = () => { sede = b.dataset.sede; guardar("ameliaSede", sede); if (sede === "San Antonio") marca = "Amelia"; pintar(); window.scrollTo({ top: 0 }); });
+$marcas.querySelectorAll("button").forEach(b => b.onclick = () => { marca = b.dataset.marca; pintar(); });
+
+const esPaso = c => /^paso\s*\d/i.test(c);
+
+function seccionNormal(c, items) {
+  const conFoto = items.filter(p => p.foto), sinFoto = items.filter(p => !p.foto);
+  const cards = conFoto.length ? `<div class="grid">${conFoto.map(p => `
+    <article class="card">
+      <div class="foto"><img loading="lazy" src="${esc(p.foto)}" alt="${esc(p.nombre)}">${p.etiqueta ? `<span class="tag">${esc(p.etiqueta)}</span>` : ""}</div>
+      <div class="txt"><h3 class="bebas">${esc(p.nombre)}</h3>${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ""}${p.precio ? `<span class="precio">${cop(p.precio)}</span>` : ""}</div>
+    </article>`).join("")}</div>` : "";
+  const lista = sinFoto.length ? `<ul class="lista" ${conFoto.length ? 'style="margin-top:10px"' : ""}>${sinFoto.map(p => `
+    <li><span class="n"><b>${esc(p.nombre)}</b>${p.etiqueta ? `<span class="tag">${esc(p.etiqueta)}</span>` : ""}${p.descripcion ? `<small>${esc(p.descripcion)}</small>` : ""}</span>${p.precio ? `<span class="precio">${cop(p.precio)}</span>` : ""}</li>`).join("")}</ul>` : "";
+  return cards + lista;
+}
+
+function bloquePasos(pasos) {
+  return `<div class="pasos">${pasos.map(([c, items], i) => {
+    const titulo = c.replace(/^paso\s*\d+\s*[·:.-]?\s*/i, "");
+    const notas = items.filter(p => p.descripcion).map(p => `<small>${esc(p.nombre)}: ${esc(p.descripcion)}</small>`).join("");
+    return `<div class="paso"><h4><span>${i + 1}</span>${esc(titulo)}</h4><div class="opts">${items.map(p => `<span>${esc(p.nombre)}</span>`).join("")}${notas}</div></div>`;
+  }).join("")}</div>`;
+}
+
+function pintar() {
+  // Botones de sede y marca
+  document.querySelectorAll(".sedes button").forEach(b => b.classList.toggle("on", b.dataset.sede === sede));
+  $marcas.hidden = sede !== "Capri";
+  if (sede !== "Capri") marca = "Amelia";
+  $marcas.querySelectorAll("button").forEach(b => { const on = b.dataset.marca === marca; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  document.body.classList.toggle("waf", marca === "La Wafflería");
+  document.title = (marca === "La Wafflería" ? "Menú · La Wafflería" : "Menú · Amelia Café y Restaurante") + " · " + sede;
+  document.getElementById("pedir").href = "https://wa.me/573169763810?text=" + encodeURIComponent(
+    marca === "La Wafflería" ? "Hola, quiero hacer un pedido de La Wafflería (Capri): " : "Hola Amelia, quiero hacer un pedido a domicilio (" + sede + "): ");
+
+  if (!datos) return;
+  // San Antonio: un solo menú (Amelia + waffles). Capri: la pestaña elegida.
+  const prods = (datos.productos || []).filter(p => (p.sede === "Ambas" || p.sede === sede) && (sede === "Capri" ? p.marca === marca : true));
+  if (!prods.length) { $menu.innerHTML = '<p class="cargando">Pronto verás aquí el menú.</p>'; $cats.innerHTML = ""; return; }
+
+  // Agrupa categorías en orden; los "Paso N" van juntos dentro de la sección del primer waffle
+  const orden = [], grupos = {};
+  prods.forEach(p => { if (!grupos[p.categoria]) { grupos[p.categoria] = []; orden.push(p.categoria); } grupos[p.categoria].push(p); });
+  const pasos = orden.filter(esPaso).map(c => [c, grupos[c]]);
+  const visibles = orden.filter(c => !esPaso(c));
+  const seccionPasos = visibles.find(c => grupos[c].some(p => /arma tu waffle/i.test(p.nombre))) || visibles.find(c => /waffle/i.test(c));
+
+  $cats.innerHTML = visibles.map((c, i) => `<a href="#${slug(c)}" class="${i ? "" : "on"}">${esc(c)}</a>`).join("");
+  $menu.innerHTML = visibles.map(c => `<section id="${slug(c)}"><h2 class="bebas">${esc(c)}</h2>${seccionNormal(c, grupos[c])}${c === seccionPasos && pasos.length ? `<h3 class="bebas" style="margin:22px 0 0;font-size:24px">Arma tu waffle paso a paso</h3>` + bloquePasos(pasos) : ""}</section>`).join("");
+  observar();
+}
+
+// Resalta la categoría visible
+let io;
+function observar() {
+  if (io) io.disconnect();
+  if (!("IntersectionObserver" in window)) return;
+  io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      $cats.querySelectorAll("a").forEach(a => {
+        const on = a.getAttribute("href") === "#" + e.target.id;
+        a.classList.toggle("on", on);
+        if (on) a.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      });
+    });
+  }, { rootMargin: "-130px 0px -65% 0px" });
+  document.querySelectorAll("main section").forEach(s => io.observe(s));
+}
+
+pintar();
+// Muestra primero lo último guardado y luego actualiza
+try { const c = leer("ameliaMenu2"); if (c) { datos = JSON.parse(c); pintar(); } } catch (e) {}
+fetch(API_URL).then(r => r.json()).then(d => {
+  datos = d; pintar(); guardar("ameliaMenu2", JSON.stringify(d));
+}).catch(() => {
+  if (!datos) $menu.innerHTML = '<p class="cargando">No pudimos cargar el menú. Revisa tu conexión e inténtalo de nuevo.</p>';
+});
+}
+</script>
+</body>
+</html>
